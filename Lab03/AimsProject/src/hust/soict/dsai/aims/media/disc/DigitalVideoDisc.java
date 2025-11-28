@@ -1,6 +1,8 @@
-package hust.soict.dsai.aims.disc;
-import hust.soict.dsai.aims.media.Disc;
-public class DigitalVideoDisc extends Disc {
+package hust.soict.dsai.aims.media.disc;
+import hust.soict.dsai.aims.media.disc.Disc;
+import hust.soict.dsai.aims.media.utilities.Playable;
+
+public class DigitalVideoDisc extends Disc implements Playable{
     private String director;
     private int length;
     private static int nbDigitalVideoDiscs = 0;
@@ -25,11 +27,13 @@ public class DigitalVideoDisc extends Disc {
         nbDigitalVideoDiscs++;
         setId(nbDigitalVideoDiscs);
     }
-    
+    @Override
     public String toString() {
         return "DVD - [" + getTitle() + "] - [" + getCategory() + "] - [" + director + "] - [" + length + ": [" + getCost() + "] $";
     }
-    public boolean isMatch(String title) {
-        return getTitle().equalsIgnoreCase(title);
-    }    
+    @Override
+    public void play() {
+        System.out.println("Playing DVD: " + getTitle());
+        System.out.println("DVD length: " + getLength());
+    }
 }
