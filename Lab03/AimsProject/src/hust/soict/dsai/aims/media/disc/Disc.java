@@ -1,4 +1,4 @@
-package hust.soict.dsai.aims.media;
+package hust.soict.dsai.aims.media.disc;
 
 public class Disc extends Media {
     private int length;
@@ -35,4 +35,5 @@ public class Disc extends Media {
         this(title,category,director,cost);
         this.length = length;
     }
+    
 }

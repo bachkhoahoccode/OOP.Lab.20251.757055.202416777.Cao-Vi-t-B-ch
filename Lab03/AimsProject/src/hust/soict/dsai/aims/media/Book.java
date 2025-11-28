@@ -7,5 +7,8 @@ public class Book extends Media{
     public Book(){
         //TODO Auto-generated constructor stub
     };
-
+    @Override
+    public String toString() {
+        return "Book - [" + getTitle() + "] - [" + getCategory() + "] : [" + getCost() + "] $";
+    }
 }
