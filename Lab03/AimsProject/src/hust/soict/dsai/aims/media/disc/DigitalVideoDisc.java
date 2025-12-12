@@ -1,5 +1,5 @@
 package hust.soict.dsai.aims.media.disc;
-import hust.soict.dsai.aims.media.disc.Disc;
+import hust.soict.dsai.aims.exception.PlayerException;
 import hust.soict.dsai.aims.media.utilities.Playable;
 
 public class DigitalVideoDisc extends Disc implements Playable{
@@ -32,7 +32,7 @@ public class DigitalVideoDisc extends Disc implements Playable{
         return "DVD - [" + getTitle() + "] - [" + getCategory() + "] - [" + director + "] - [" + length + ": [" + getCost() + "] $";
     }
     @Override
-    public void play() {
+    public void play() throws PlayerException{
         System.out.println("Playing DVD: " + getTitle());
         System.out.println("DVD length: " + getLength());
     }

@@ -2,6 +2,8 @@ package hust.soict.dsai.aims.media.disc;
 import java.util.ArrayList;
 import java.util.List;
 import hust.soict.dsai.aims.media.utilities.Playable;
+import hust.soict.dsai.aims.exception.PlayerException;
+import hust.soict.dsai.aims.media.Track;
 
 public class CompactDisc extends Disc implements Playable{
     private String artist;
@@ -11,7 +13,7 @@ public class CompactDisc extends Disc implements Playable{
         return artist;
     }
     public CompactDisc() {
-        // TODO Auto-generated constructor stub
+        // TODO: constructor stub
     }
     public void addTrack(Track track) {
         if (tracks.contains(track)) {
@@ -41,7 +43,7 @@ public class CompactDisc extends Disc implements Playable{
         return "CD - [" + getTitle() + "] - [" + getCategory() + "] : [" + getCost() + "] $";
     }
     @Override
-    public void play() {
+    public void play() throws PlayerException{
         System.out.println("Playing CD: " + getTitle());
         for (Track track : tracks) {
             track.play();

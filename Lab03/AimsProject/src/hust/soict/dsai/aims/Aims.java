@@ -1,16 +1,22 @@
 package hust.soict.dsai.aims;
 import hust.soict.dsai.aims.cart.Cart;
-import hust.soict.dsai.aims.disc.DigitalVideoDisc;
+import hust.soict.dsai.aims.exception.PlayerException;
+import hust.soict.dsai.aims.media.disc.*;
 import hust.soict.dsai.aims.store.Store;
 import java.util.Scanner;
+
+import javax.naming.LimitExceededException;
+
 import hust.soict.dsai.aims.media.*;
 import hust.soict.dsai.aims.media.utilities.Playable;
 
 public class Aims {
+    public static Store store;
+    public static Cart cart;
     public static void main(String[] args) throws Exception {
 
-        Store store = new Store();
-        Cart cart = new Cart();
+        store = new Store();
+        cart = new Cart();
         Scanner scanner = new Scanner(System.in);
         int menuchoice;
         do {
@@ -50,10 +56,10 @@ public class Aims {
         System.out.println("--------------------------------");
         System.out.println("Please choose a number: 0-1-2-3-4");
     }
-    private static void storeHandler(Scanner scanner, Store store, Cart cart) {
+    private static void storeHandler(Scanner scanner, Store store, Cart cart) throws PlayerException {
         int storechoice;
         while (true){
-            Store.printStore();
+            store.printStore();
             storeMenu();
             storechoice = scanner.nextInt();
             scanner.nextLine();
@@ -65,7 +71,12 @@ public class Aims {
                 } 
                 case 2 -> {
                     Media media = mediaValidator(scanner, "STORE");
-                    if (media != null) cart.addMedia(media);
+                    if (media != null)
+                        try {
+                            cart.addMedia(media);
+                        } catch (LimitExceededException e) {
+                            e.printStackTrace();
+                        }
                     System.out.println("The item has been added to Cart"); 
                 }
                 case 3 -> {
@@ -125,12 +136,22 @@ public class Aims {
             switch (mediachoice) {
                 case 1 -> {
                     Media media = mediaValidator(scanner, "STORE");
-                    if (media != null) cart.addMedia(media);
+                    if (media != null)
+                        try {
+                            cart.addMedia(media);
+                        } catch (LimitExceededException e) {
+                            e.printStackTrace();
+                        }
                     System.out.println("The item has been added to Cart");
                 } 
                 case 2 -> {
                     Media media = mediaValidator(scanner, "STORE");
-                    if (media != null && media instanceof Playable) ((Playable)media).play();
+                    if (media != null && media instanceof Playable)
+                        try {
+                            ((Playable)media).play();
+                        } catch (PlayerException e) {
+                            e.printStackTrace();
+                        }
                     else System.out.println("The item cannot be played");
                 }
                 case 0 -> {
@@ -153,7 +174,7 @@ public class Aims {
         System.out.println("--------------------------------");
         System.out.println("Please choose a number: 0-1-2-3-4");
     }
-    private static void cartHandler(Cart cart, Scanner scanner){
+    private static void cartHandler(Cart cart, Scanner scanner) throws PlayerException{
         int cartchoice;
         while (true){
             cart.printCart();
@@ -181,18 +202,18 @@ public class Aims {
             }
         }
     }
-    private static Media mediaValidator(Scanner scanner, String type){
+    private static Media mediaValidator(Scanner scanner, String type ){
         String title;
         while (true){
             System.out.println("Type the title of the media: ");
             title = scanner.nextLine().trim();
             if (type == "STORE"){
-                for(Media media : Store.getItemsInStore()){
+                for(Media media : store.getItemsInStore()){
                     if (media.isMatch(title)) return media;
                 }
             }
             if (type == "CART"){
-               for(Media media : Cart.getItemsOrdered()){
+               for(Media media : cart.getItemsOrdered()){
                     if (media.isMatch(title)) return media;
                 } 
             }
@@ -211,8 +232,8 @@ public class Aims {
             
             sortchoice = scanner.nextInt();
             switch(sortchoice){
-                case 1 -> java.util.Collections.sort(Cart.getItemsOrdered(), Media.COMPARE_BY_TITLE_COST);
-                case 2 -> java.util.Collections.sort(Cart.getItemsOrdered(), Media.COMPARE_BY_COST_TITLE);
+                case 1 -> java.util.Collections.sort(cart.getItemsOrdered(), Media.COMPARE_BY_TITLE_COST);
+                case 2 -> java.util.Collections.sort(cart.getItemsOrdered(), Media.COMPARE_BY_COST_TITLE);
                 case 0 -> {
                     return;
                 }

@@ -1,5 +1,5 @@
 package hust.soict.dsai.aims.media.disc;
-
+import hust.soict.dsai.aims.media.Media;
 public class Disc extends Media {
     private int length;
     private String director;
@@ -19,7 +19,7 @@ public class Disc extends Media {
     public Disc() {
         // TODO Auto-generated constructor stub 
     }
-     public Disc(String title) {
+    public Disc(String title) {
         setTitle(title);
     }
     public Disc(String title, String category, float cost) {

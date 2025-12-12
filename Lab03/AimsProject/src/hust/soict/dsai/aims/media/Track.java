@@ -1,4 +1,5 @@
 package hust.soict.dsai.aims.media;
+import hust.soict.dsai.aims.exception.PlayerException;
 import hust.soict.dsai.aims.media.utilities.Playable;
 
 public class Track implements Playable{
@@ -24,7 +25,7 @@ public class Track implements Playable{
         return title.equalsIgnoreCase(other.title) && length == other.length;
     }
     @Override
-    public void play() {
+    public void play() throws PlayerException{
         System.out.println("Playing track: " + getTitle());
         System.out.println("Track length: " + getLength());
     }

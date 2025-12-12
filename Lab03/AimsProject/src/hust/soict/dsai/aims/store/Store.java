@@ -3,9 +3,9 @@ import java.util.ArrayList;
 import hust.soict.dsai.aims.media.Media;
 
 public class Store {
-    private static ArrayList<Media> itemsInStore = new ArrayList<Media>();
+    private ArrayList<Media> itemsInStore = new ArrayList<Media>();
 
-    public static ArrayList<Media> getItemsInStore(){
+    public ArrayList<Media> getItemsInStore(){
         return itemsInStore;
     }
     public void addMedia(Media media) {
@@ -21,7 +21,7 @@ public class Store {
         }
     }
     
-    public static String printStore(){
+    public String printStore(){
         String result = "***********************STORE***********************\n";
         for (int i = 0; i < itemsInStore.size(); i++) {
             result += (i + 1) + ". " + itemsInStore.get(i).toString() + "\n";

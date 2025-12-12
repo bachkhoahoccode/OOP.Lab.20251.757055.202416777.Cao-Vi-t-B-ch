@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.*?>
+
+<BorderPane fx:id="root" xmlns:fx="http://javafx.com/fxml" fx:controller="hust.soict.dsai.javafx.PainterController">
+  <left>
+    <VBox spacing="8" BorderPane.alignment="CENTER">
+      <TitledPane text="Tools" collapsible="false">
+        <VBox spacing="6" padding="6">
+          <ToggleGroup fx:id="toolToggleGroup"/>
+          <RadioButton text="Pen" fx:id="rbPen" toggleGroup="$toolToggleGroup" selected="true"/>
+          <RadioButton text="Eraser" fx:id="rbEraser" toggleGroup="$toolToggleGroup"/>
+          <Button text="Clear" onAction="#clearButtonPressed" maxWidth="Infinity"/>
+        </VBox>
+      </TitledPane>
+    </VBox>
+  </left>
+  <center>
+    <Pane fx:id="drawingAreaPane" prefWidth="640" prefHeight="480" style="-fx-background-color: white;" onMouseDragged="#drawingAreaMouseDragged"/>
+  </center>
+</BorderPane>

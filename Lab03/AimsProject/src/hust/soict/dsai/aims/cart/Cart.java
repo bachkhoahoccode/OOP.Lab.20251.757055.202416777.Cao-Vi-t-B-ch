@@ -1,34 +1,35 @@
 package hust.soict.dsai.aims.cart;
 import hust.soict.dsai.aims.media.Media;
 import java.util.ArrayList;
+
+import javax.naming.LimitExceededException;
 public class Cart{
     public static final int MAX_NUMBERS_ORDERED = 20;
     private static ArrayList<Media> itemsOrdered = new ArrayList<Media>();
     
-    public static ArrayList<Media> getItemsOrdered(){
+    public ArrayList<Media> getItemsOrdered(){
         return itemsOrdered;
     }
-    @Override
-    public void addMedia(Media media) {
+    
+    public void addMedia(Media media) throws LimitExceededException {
         if (itemsOrdered.size() < MAX_NUMBERS_ORDERED) {
             itemsOrdered.add(media);
             System.out.println("The disc has been added");
         } else {
-            System.out.println("The cart is almost full");
+            throw new LimitExceededException("ERROR: The number of media has reached its limit");
         }
     }
-    public void addMedia(ArrayList<Media> mediaList) {
+    public void addMedia(ArrayList<Media> mediaList) throws LimitExceededException{
         for (Media media : mediaList) {
             if (itemsOrdered.size() < MAX_NUMBERS_ORDERED) {
                 itemsOrdered.add(media);
                 System.out.println("The disc has been added");
             } else {
-                System.out.println("The cart is almost full");
-                break;
+                throw new LimitExceededException("ERROR: The number of media has reached its limit");
             }
         }
     }
-    @Override
+    
     public void removeMedia(Media media) {
         if( itemsOrdered.contains(media)) {
             itemsOrdered.remove(media);
@@ -59,7 +60,7 @@ public class Cart{
         result += "*************************************************";
         return result;
     }
-    @Override
+    
     public void searchByTitle(String title) {
         for (Media media : itemsOrdered) {
             if (media.isMatch(title)) {
@@ -68,7 +69,7 @@ public class Cart{
         }
         System.out.println("No DVD found with the title: " + title);
     }
-    @Override
+    
     public void searchById(int id) {
         for (Media media : itemsOrdered) {
             if (media.getId() == id) {
